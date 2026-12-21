@@ -13,8 +13,8 @@ include __DIR__ . '/../includes/header.php';
 $flash = $_SESSION['flash'] ?? null;
 unset($_SESSION['flash']);
 
-$attempt     = $_SESSION['login_attempt'] ?? null;
-$batasKunci  = 5;
+$attempt = $_SESSION['login_attempt'] ?? null;
+$batasKunci = 5;
 $sisaPercobaan = null;
 
 if ($attempt && $attempt['count'] > 0) {
@@ -31,7 +31,7 @@ if ($attempt && $attempt['count'] > 0) {
             <?php if ($sisaPercobaan !== null && $sisaPercobaan > 0 && $attempt['count'] >= 3): ?>
                 <p class="warning-box">
                     <strong><?php echo $attempt['count']; ?> kali</strong>.
-                    Sisa <strong><?php echo $sisaPercobaan; ?></strong> percobaan sebelum akun dikunci sementara.
+                    Sisa <strong><?php echo $sisaPercobaan; ?></strong> percobaan sebelum dikunci.
                 </p>
             <?php endif; ?>
 
@@ -49,6 +49,13 @@ if ($attempt && $attempt['count'] > 0) {
                 <p>
                     <label for="password">Password</label><br>
                     <input type="password" id="password" name="password" required>
+                </p>
+                <p>
+                    <label for="role">Role</label><br>
+                    <select id="role" name="role" required>
+                        <option value="admin">Admin</option>
+                        <option value="petugas" selected>Petugas</option>
+                    </select>
                 </p>
                 <p>
                     <button type="submit">Masuk</button>

@@ -27,18 +27,30 @@ if (!empty($errors)) {
     exit;
 }
 
-$stmt = $pdo->prepare(
-    "UPDATE anggota SET nama = :nama, no_anggota = :no_anggota,
-     alamat = :alamat, no_hp = :no_hp WHERE id = :id"
-);
-$stmt->execute([
-    'nama' => $nama,
-    'no_anggota' => $noAnggota,
-    'alamat' => $alamat,
-    'no_hp' => $noHp,
-    'id' => $id,
-]);
+try {
+    $stmt = $pdo->prepare(
+        "UPDATE anggota SET nama = :nama, no_anggota = :no_anggota,
+         alamat = :alamat, no_hp = :no_hp WHERE id = :id"
+    );
+    $stmt->execute([
+        'nama' => $nama,
+        'no_anggota' => $noAnggota,
+        'alamat' => $alamat,
+        'no_hp' => $noHp,
+        'id' => $id,
+    ]);
 
-$_SESSION['flash'] = ['type' => 'success', 'pesan' => 'Anggota berhasil diperbarui.'];
-header('Location: list.php');
-exit;
+    $_SESSION['flash'] = ['type' => 'success', 'pesan' => 'Anggota berhasil diperbarui.'];
+    header('Location: list.php');
+    exit;
+
+} catch (PDOException $e) {
+    if ($e->getCode() == '23505') {
+        $_SESSION['flash'] = ['type' => 'error', 'pesan' => 'Maaf, No. Anggota tersebut sudah terdaftar.'];
+        header('Location: edit.php?id=' . $id);
+        exit;
+    } else {
+        echo "Gagal menyimpan ke database: " . $e->getMessage();
+        exit;
+    }
+}
